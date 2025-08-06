@@ -27,23 +27,18 @@ public class CampusMapApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // Inicializar residencias
-        // Nota: Las residencias se crean con un radio de 10. Los clics se gestionan en base a estos círculos.
         Residence res1 = new Residence("Residencia A", 300, 150, 150);
         Residence res2 = new Residence("Residencia B", 500, 500, 250);
         Residence res3 = new Residence("Residencia C", 200, 300, 450);
 
         allResidences.addAll(Arrays.asList(res1, res2, res3));
 
-        // Configurar el grupo de estudio (mínimo 3 personas, 1 de otra residencia)
-        studyGroup.addAll(Arrays.asList(res1, res2, res3)); // Ejemplo: una persona de cada residencia
+        studyGroup.addAll(Arrays.asList(res1, res2, res3)); 
 
-        // Configurar el panel principal
         Pane mapPane = new Pane();
         mapPane.setPrefSize(800, 600);
         mapPane.setStyle("-fx-background-color: lightgrey;");
 
-        // Agregar residencias y sus etiquetas al panel
         for (Residence res : allResidences) {
             Circle resCircle = res.getCircle();
             resCircle.setFill(Color.RED);
@@ -57,7 +52,6 @@ public class CampusMapApp extends Application {
                 updateCentralPoints();
             });
 
-            // Hacer que las residencias sean arrastrables
             resCircle.setOnMouseDragged(e -> {
                 resCircle.setCenterX(e.getX());
                 resCircle.setCenterY(e.getY());
@@ -69,16 +63,13 @@ public class CampusMapApp extends Application {
             mapPane.getChildren().addAll(resCircle, label);
         }
 
-        // Agregar puntos centrales y sus etiquetas
         allResidencesCenter.setFill(Color.BLUE);
         studyGroupCenter.setFill(Color.GREEN);
 
         mapPane.getChildren().addAll(allResidencesCenter, studyGroupCenter, allResidencesCenterLabel, studyGroupCenterLabel);
 
-        // Actualizar puntos iniciales
         updateCentralPoints();
 
-        // Configurar UI para ajustar la población
         VBox controls = new VBox(10);
         controls.setPadding(new Insets(10));
         
@@ -102,7 +93,6 @@ public class CampusMapApp extends Application {
     }
 
     private void updateCentralPoints() {
-        // Calcular y actualizar el centro de todas las residencias
         double allResX = CentralPointCalculator.calculateCenterX(allResidences);
         double allResY = CentralPointCalculator.calculateCenterY(allResidences);
         allResidencesCenter.setCenterX(allResX);
@@ -111,7 +101,6 @@ public class CampusMapApp extends Application {
         allResidencesCenterLabel.setY(allResY - 10);
         allResidencesCenterLabel.setText(String.format("Centro de todas las residencias: (%.2f, %.2f)", allResX, allResY));
 
-        // Calcular y actualizar el centro del grupo de estudio
         double studyGroupX = CentralPointCalculator.calculateCenterX(studyGroup);
         double studyGroupY = CentralPointCalculator.calculateCenterY(studyGroup);
         studyGroupCenter.setCenterX(studyGroupX);
